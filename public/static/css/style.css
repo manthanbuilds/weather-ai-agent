@@ -1,0 +1,585 @@
+
+/* =================================
+   1. GLOBAL SETTINGS
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #0b1020;
+    --panel: #121a2d;
+    --panel-light: #182238;
+    --border: #26334a;
+    --text: #f1f5f9;
+    --muted: #91a0b8;
+    --accent: #65a9ff;
+    --accent-light: #8bc5ff;
+    --green: #35d49a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button, input {
+    font: inherit;
+}
+
+
+/* =================================
+   2. MAIN LAYOUT
+================================= */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    background: #0e1628;
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 32px 38px;
+}
+
+
+/* =================================
+   3. SIDEBAR
+================================= */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #3987ed, #8d72f7);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.brand h2 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.brand span,
+.sidebar-footer span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.new-chat-btn {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #438ee8;
+    background: linear-gradient(120deg, #2878d7, #5266d8);
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 35px;
+    transition: 0.2s;
+}
+
+.new-chat-btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+.new-chat-btn span {
+    margin-right: 7px;
+    font-size: 18px;
+}
+
+.sidebar-section {
+    margin-bottom: 30px;
+}
+
+.section-label,
+.eyebrow {
+    color: #8293ad;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.nav-item {
+    padding: 12px;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.nav-item.active {
+    background: #1b2b45;
+    color: var(--accent-light);
+}
+
+.nav-item span {
+    margin-right: 10px;
+}
+
+.empty-conversations {
+    color: #718099;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+}
+
+.profile-avatar {
+    width: 36px;
+    height: 36px;
+    background: #243b60;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--accent-light);
+    font-weight: 700;
+}
+
+
+/* =================================
+   4. TOP HEADER
+================================= */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 9px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    letter-spacing: -0.8px;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 11px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 10px 13px;
+    border-radius: 30px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #e4ad48;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+
+/* =================================
+   5. DASHBOARD GRID
+================================= */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 20px;
+}
+
+.weather-overview,
+.agent-card,
+.chat-section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.weather-overview,
+.agent-card {
+    padding: 25px;
+}
+
+.weather-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.weather-heading h2,
+.agent-card h2,
+.chat-header h2 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.weather-icon {
+    font-size: 38px;
+    background: #1c2d48;
+    border-radius: 14px;
+    padding: 10px 17px;
+}
+
+.weather-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 28px 0;
+}
+
+.weather-main h3 {
+    font-size: 55px;
+    letter-spacing: -3px;
+}
+
+.weather-main p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.location-info {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.weather-divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 23px;
+}
+
+.weather-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.metric {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.metric > span {
+    font-size: 21px;
+}
+
+.metric p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 6px;
+}
+
+.metric strong {
+    font-size: 13px;
+}
+
+
+/* =================================
+   6. AGENT CARD
+================================= */
+
+.agent-card {
+    position: relative;
+}
+
+.agent-status-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2878d7, #8065df);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    margin: 25px 0 15px;
+}
+
+.agent-card h3 {
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+.agent-description {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.agent-capabilities {
+    display: grid;
+    gap: 11px;
+    margin-top: 20px;
+    font-size: 11px;
+    color: #c3d1e5;
+}
+
+.agent-capabilities div:first-letter {
+    color: var(--green);
+}
+
+.agent-footer {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: 20px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+
+/* =================================
+   7. CHAT SECTION
+================================= */
+
+.chat-section {
+    grid-column: 1 / -1;
+    padding: 25px;
+    min-height: 390px;
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+}
+
+.chat-badge {
+    font-size: 10px;
+    color: var(--accent-light);
+    background: #1b3150;
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+.chat-messages {
+    min-height: 150px;
+    padding: 25px 5px;
+}
+
+.assistant-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    max-width: 650px;
+}
+
+.message-avatar {
+    min-width: 34px;
+    height: 34px;
+    background: #284b79;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: var(--accent-light);
+}
+
+.message-content strong {
+    font-size: 12px;
+}
+
+.message-content p {
+    color: #c1cddd;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 8px;
+}
+
+.message-time {
+    display: block;
+    font-size: 10px;
+    color: #718099;
+    margin-top: 10px;
+}
+
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.suggestion-btn {
+    background: #18263d;
+    border: 1px solid #2b3d59;
+    color: #b7c9e1;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-size: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.suggestion-btn:hover {
+    border-color: var(--accent);
+    color: white;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 10px;
+    background: #0e1728;
+    border: 1px solid #34445f;
+    border-radius: 12px;
+    padding: 7px;
+}
+
+.chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 10px;
+    font-size: 12px;
+}
+
+.chat-input-area input::placeholder {
+    color: #75849b;
+}
+
+.chat-input-area button {
+    background: linear-gradient(120deg, #3989e9, #656ee0);
+    border: none;
+    color: white;
+    border-radius: 8px;
+    padding: 0 20px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.chat-disclaimer {
+    text-align: center;
+    color: #718099;
+    font-size: 9px;
+    margin-top: 13px;
+}
+
+
+/* =================================
+   8. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1050px) {
+    .main-content {
+        padding: 25px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-section {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px 14px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .topbar h1 {
+        font-size: 20px;
+    }
+
+    .system-status {
+        font-size: 9px;
+        padding: 8px;
+    }
+
+    .weather-overview,
+    .agent-card,
+    .chat-section {
+        padding: 18px;
+    }
+
+    .weather-main h3 {
+        font-size: 42px;
+    }
+
+    .weather-metrics {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .chat-header {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .chat-header h2 {
+        font-size: 14px;
+    }
+
+    .chat-badge {
+        display: none;
+    }
+
+    .suggestions {
+        gap: 7px;
+    }
+
+    .chat-input-area button {
+        padding: 0 13px;
+    }
+}
