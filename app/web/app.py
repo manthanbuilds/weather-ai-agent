@@ -203,8 +203,8 @@ def chat():
                 and isinstance(answer[0], dict)
                 and "text" in answer[0]
                 else str(answer)
-)
-        })
+              )
+          })
 
 
     except Exception as error:
