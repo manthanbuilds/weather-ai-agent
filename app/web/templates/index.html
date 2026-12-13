@@ -1,0 +1,244 @@
+
+cat > web/templates/index.html <<'HTML'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+    <title>Weather AI Agent</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">☁</div>
+            <div>
+                <h2>Weather AI</h2>
+                <span>Intelligent Assistant</span>
+            </div>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">
+            <span>＋</span> New Conversation
+        </button>
+
+        <div class="sidebar-section">
+            <p class="section-label">WORKSPACE</p>
+            <div class="nav-item active">
+                <span>◈</span> Weather Assistant
+            </div>
+            <div class="nav-item">
+                <span>◷</span> Conversation History
+            </div>
+        </div>
+
+        <div class="conversation-section">
+            <p class="section-label">RECENT CONVERSATIONS</p>
+            <div id="conversationList" class="conversation-list">
+                <p class="empty-conversations">No conversations yet</p>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            <span>Weather AI Agent</span>
+            <span class="version">v1.0</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Weather Assistant</p>
+                <h1>Weather Assistant</h1>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span>AI Assistant</span>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section class="dashboard">
+
+            <!-- WEATHER OVERVIEW -->
+            <div class="weather-overview">
+
+                <div class="weather-heading">
+                    <div>
+                        <p class="eyebrow">WEATHER OVERVIEW</p>
+                        <h2>Weather at a glance</h2>
+                    </div>
+                    <div class="weather-icon">☁</div>
+                </div>
+
+                <div class="weather-main">
+                    <div>
+                        <h3 id="weatherTemperature">--°C</h3>
+                        <p id="weatherCondition">Waiting for weather data</p>
+                    </div>
+
+                    <div class="location-info">
+                        <span>📍</span>
+                        <span id="locationName">Location not detected</span>
+                    </div>
+                </div>
+
+                <div class="weather-divider"></div>
+
+                <div class="weather-metrics">
+
+                    <div class="metric">
+                        <span>💧</span>
+                        <div>
+                            <p>Humidity</p>
+                            <strong id="weatherHumidity">--%</strong>
+                        </div>
+                    </div>
+
+                    <div class="metric">
+                        <span>💨</span>
+                        <div>
+                            <p>Wind speed</p>
+                            <strong id="weatherWind">-- km/h</strong>
+                        </div>
+                    </div>
+
+                    <div class="metric">
+                        <span>🌧</span>
+                        <div>
+                            <p>Rain probability</p>
+                            <strong id="weatherRain">Unavailable</strong>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- AI ASSISTANT CARD -->
+            <div class="agent-card">
+
+                <div class="agent-status-icon">✦</div>
+
+                <p class="eyebrow">YOUR AI ASSISTANT</p>
+
+                <h3>Meet your Weather AI</h3>
+
+                <p class="agent-description">
+                    Ask questions about current weather conditions,
+                    forecasts, and weather-related information.
+                </p>
+
+                <div class="agent-capabilities">
+                    <div>✓ Real-time weather</div>
+                    <div>✓ AI-powered responses</div>
+                    <div>✓ Conversation memory</div>
+                </div>
+
+                <div class="agent-footer">
+                    <span class="status-dot"></span>
+                    Weather AI Agent is online
+                </div>
+
+            </div>
+
+
+            <!-- CHAT SECTION -->
+            <section class="chat-section">
+
+                <div class="chat-header">
+                    <div>
+                        <h2>Chat with Weather AI</h2>
+                        <p class="agent-description">
+                            Ask anything about the weather.
+                        </p>
+                    </div>
+
+                    <div class="chat-badge">✦ AI Assistant</div>
+                </div>
+
+                <!-- MESSAGES -->
+                <div id="chatMessages" class="chat-messages">
+
+                    <div class="assistant-message">
+                        <div class="message-avatar">✦</div>
+
+                        <div class="message-content">
+                            <strong>Weather AI</strong>
+                            <p>
+                                Hello! I'm your Weather AI Assistant.
+                                Tell me a city name to check its weather,
+                                or ask me any weather-related question.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- SUGGESTIONS -->
+                <div class="suggestions">
+                    <button type="button" class="suggestion-btn">
+                        Weather in Pune
+                    </button>
+
+                    <button type="button" class="suggestion-btn">
+                        Weather in Mumbai
+                    </button>
+
+                    <button type="button" class="suggestion-btn">
+                        Give me today's forecast
+                    </button>
+                </div>
+
+                <!-- CHAT INPUT -->
+                <form id="chatForm" class="chat-input-area">
+
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="Ask your Weather AI something..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="sendBtn">
+                        <span>Send</span>
+                        <span>➤</span>
+                    </button>
+
+                </form>
+
+                <p class="chat-disclaimer">
+                    Weather AI can make mistakes. Verify important weather information.
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
+HTML
