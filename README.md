@@ -1,4 +1,8 @@
 # Weather AI Agent 🌦️
+## Live Demo
+
+🚀 **Try Weather AI Agent:** https://weather-ai-agent-rose.vercel.app/
+
 
 An AI-powered weather assistant built with Python, LangChain, and Google Gemini. It allows users to ask natural-language questions about current weather and forecasts, using browser GPS location detection to understand requests such as "What's the weather here?"
 
